@@ -18,7 +18,6 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestPropertySource(properties = "github.endpoint=http://localhost:8081")
 class GithubControllerTest {
 
-    private final int wireMockPort = 8081;
     private WireMockServer wireMockServer;
 
     @LocalServerPort
@@ -29,6 +28,7 @@ class GithubControllerTest {
 
     @BeforeEach
     void setUp() {
+        int wireMockPort = 8081; // do application w wesrsji tesotwej
         wireMockServer = new WireMockServer(WireMockConfiguration.options().port(wireMockPort));
         wireMockServer.start();
         WireMock.configureFor("localhost", wireMockPort);

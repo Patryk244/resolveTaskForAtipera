@@ -20,9 +20,8 @@ public class GithubController {
     @GetMapping("git")
     public ResponseEntity<HashMap<String, String>> allRepo(@RequestParam String isFork, @RequestParam String owner) {
         logger.info("Github API");
-        JsonNode githubData = githubService.getRepositories(owner);
         HashMap<String, String> receivedInfoGithub =
-                githubService.getRepositoriesByForkStatus(githubData, isFork);
+                githubService.getRepositoriesByForkStatus(owner, isFork);
         return ResponseEntity.ok(receivedInfoGithub);
     }
 }

@@ -13,20 +13,26 @@ public class GithubService {
 
     private final ClientGitHub clientGitHub;
     private static final Logger logger = LoggerFactory.getLogger(GithubService.class);
+    private static final String NAME = "name";
+    private static final String OWNER = "owner";
+    private static final String LOGIN = "login";
+    private static final String COMMITS_URL = "commits_url";
+
 
     public JsonNode getRepositories(String owner) {
         logger.info("Github Service getRepositories");
         return clientGitHub.responseForRepository(owner);
     }
 
-    public HashMap<String, String> getRepositoriesByForkStatus(JsonNode githubData , String isFork) {
+    public HashMap<String, String> getRepositoriesByForkStatus(String ownerGit , String isFork) {
+        JsonNode githubData = getRepositories(ownerGit);
         HashMap<String, String> repositoriesInfo = new HashMap<>();
         logger.info("Github Service getRepositoriesByForkStatus");
         githubData.forEach(element -> {
             if (element.get("fork").toString().equals(isFork)) {
-                String name = "Repository name: " + element.get("name").asText();
-                String owner = element.get("owner").get("login").asText();
-                String branch = element.get("commits_url").asText();
+                String name = "Repository name: " + element.get(NAME).asString();
+                String owner = element.get(OWNER).get(LOGIN).asString();
+                String branch = element.get(COMMITS_URL).asString(); // przenis do
                 String moreInfo = "Owner: " + owner + ", branches: " + branch;
                 repositoriesInfo.put(name, moreInfo);
             } else {
